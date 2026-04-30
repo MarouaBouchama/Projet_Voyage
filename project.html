@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Explore Morocco </title>
+
+<style>
+
+/* ================= GLOBAL ================= */
+body{
+margin:0;
+font-family:Arial;
+background:#f4f4f4;
+transition:0.3s;
+}
+
+/* DARK MODE */
+body.dark{
+background:#111;
+color:white;
+}
+
+/* ================= LOADER ================= */
+#loader{
+position:fixed;
+width:100%;
+height:100vh;
+background:#023e8a;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:20px;
+z-index:999;
+}
+
+/* ================= POPUP ================= */
+#popup{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#00b4d8;
+color:white;
+padding:10px 15px;
+border-radius:10px;
+display:none;
+}
+
+/* ================= HEADER ================= */
+header{
+background:#0077b6;
+color:white;
+display:flex;
+justify-content:space-between;
+padding:15px;
+align-items:center;
+}
+
+nav a{
+color:white;
+margin:10px;
+cursor:pointer;
+text-decoration:none;
+}
+
+/* ================= BUTTON ================= */
+button{
+padding:10px 15px;
+background:#0077b6;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+/* ================= PAGES ================= */
+.page{
+display:none;
+padding:30px;
+opacity:0;
+transform:translateY(20px);
+transition:0.4s;
+}
+
+.active{
+display:block;
+opacity:1;
+transform:translateY(0);
+}
+
+/* ================= HERO ================= */
+.hero{
+height:90vh;
+background:url('morocco.png') center/cover;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+color:white;
+text-align:center;
+}
+
+/* ================= CARDS ================= */
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:15px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:10px;
+text-align:center;
+cursor:pointer;
+transition:0.3s;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.card:hover{
+transform:scale(1.05);
+background:#caf0f8;
+}
+
+/* ================= CITY ================= */
+.city img{
+width:100%;
+max-width:600px;
+border-radius:10px;
+margin:15px 0;
+}
+
+/* ================= FORM ================= */
+.box{
+background:white;
+padding:20px;
+border-radius:10px;
+max-width:500px;
+margin:auto;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+input,select,textarea{
+width:100%;
+padding:10px;
+margin-top:5px;
+margin-bottom:10px;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+label{
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOADER -->
+<div id="loader">Loading Morocco Travel...</div>
+
+<!-- POPUP -->
+<div id="popup">Bienvenue 🇲🇦</div>
+
+<!-- HEADER -->
+<header>
+<h1>Explore Morocco</h1>
+
+<nav>
+<a onclick="show('home')">Accueil</a>
+<a onclick="show('dest')">Destinations</a>
+<a onclick="show('reservation')">Réserver</a>
+<a onclick="toggleDark()">🌙</a>
+</nav>
+</header>
+
+<!-- HOME -->
+<section id="home" class="page active hero">
+<h1>Découvrez le Maroc</h1>
+<p>Voyage, culture et aventure</p>
+<button onclick="show('dest')">Explore</button>
+</section>
+
+<!-- DEST -->
+<section id="dest" class="page">
+<h2>Destinations du Maroc</h2>
+
+<div class="cards">
+
+<div class="card"><h3>Marrakech</h3><button onclick="openCity('marrakech')">Explore</button></div>
+<div class="card"><h3>Agadir</h3><button onclick="openCity('agadir')">Explore</button></div>
+<div class="card"><h3>Chefchaouen</h3><button onclick="openCity('chefchaouen')">Explore</button></div>
+<div class="card"><h3>Fès</h3><button onclick="openCity('fes')">Explore</button></div>
+<div class="card"><h3>Casablanca</h3><button onclick="openCity('casa')">Explore</button></div>
+<div class="card"><h3>Merzouga</h3><button onclick="openCity('merzouga')">Explore</button></div>
+
+<div class="card"><h3>Rabat</h3><button onclick="openCity('rabat')">Explore</button></div>
+<div class="card"><h3>Tanger</h3><button onclick="openCity('tanger')">Explore</button></div>
+<div class="card"><h3>Essaouira</h3><button onclick="openCity('essaouira')">Explore</button></div>
+<div class="card"><h3>Ouarzazate</h3><button onclick="openCity('ouarzazate')">Explore</button></div>
+<div class="card"><h3>Meknès</h3><button onclick="openCity('meknes')">Explore</button></div>
+<div class="card"><h3>Ifrane</h3><button onclick="openCity('ifran')">Explore</button></div>
+<div class="card"><h3>Dakhla</h3><button onclick="openCity('dakhla')">Explore</button></div>
+<div class="card"><h3>El Jadida</h3><button onclick="openCity('eljadida')">Explore</button></div>
+
+</div>
+</section>
+
+<!-- CITY -->
+<section id="city" class="page">
+<h2 id="cityName"></h2>
+<p id="cityDesc"></p>
+<img id="cityImg">
+
+<br>
+<button onclick="show('reservation')">Réserver</button>
+<button onclick="show('dest')">⬅ Retour</button>
+</section>
+
+<!-- RESERVATION -->
+<section id="reservation" class="page">
+<h2>Réservation </h2>
+
+<div class="box">
+
+<form onsubmit="return reserve()">
+
+<label>Nom</label>
+<input type="text" id="name">
+
+<label>Email</label>
+<input type="email">
+
+<label>Ville</label>
+<select>
+<option>Marrakech</option>
+<option>Agadir</option>
+<option>Chefchaouen</option>
+<option>Fès</option>
+<option>Casablanca</option>
+<option>Merzouga</option>
+<option>Rabat</option>
+<option>Tanger</option>
+<option>Essaouira</option>
+<option>Ouarzazate</option>
+<option>Meknès</option>
+<option>Ifrane</option>
+<option>Dakhla</option>
+<option>El Jadida</option>
+</select>
+
+<label>Date</label>
+<input type="date">
+
+<button type="submit">Confirmer</button>
+
+</form>
+
+</div>
+</section>
+
+<script>
+
+/* LOADER */
+window.onload=function(){
+document.getElementById("loader").style.display="none";
+popup();
+}
+
+/* POPUP */
+function popup(){
+let p=document.getElementById("popup");
+p.style.display="block";
+setTimeout(()=>p.style.display="none",3000);
+}
+
+/* NAVIGATION */
+function show(id){
+
+document.querySelectorAll('.page').forEach(p=>{
+p.classList.remove('active');
+p.style.display="none";
+});
+
+let page=document.getElementById(id);
+page.style.display="block";
+
+setTimeout(()=>{
+page.classList.add('active');
+},50);
+}
+
+/* CITIES DATA */
+const cities={
+marrakech:{name:"Marrakech",desc:"Ville rouge touristique.",img:"marrakech.png"},
+agadir:{name:"Agadir",desc:"Plages et soleil.",img:"agadir.png"},
+chefchaouen:{name:"Chefchaouen",desc:"Ville bleue magique.",img:"chefchoun.png"},
+fes:{name:"Fès",desc:"Ville historique.",img:"fes .png"},
+casa:{name:"Casablanca",desc:"Ville moderne.",img:"casablanca .png"},
+merzouga:{name:"Merzouga",desc:"Désert Sahara.",img:"merzouga.png"},
+rabat:{name:"Rabat",desc:"Capitale du Maroc.",img:"rabat.png"},
+tanger:{name:"Tanger",desc:"Entre deux continents.",img:"tanger.png"},
+essaouira:{name:"Essaouira",desc:"Ville artistique.",img:"Essouira.png"},
+ouarzazate:{name:"Ouarzazate",desc:"Hollywood du Maroc.",img:"Ouarzazate.png"},
+meknes:{name:"Meknès",desc:"Ville impériale.",img:"Meknes.png"},
+ifran:{name:"Ifrane",desc:"Suisse du Maroc.",img:"ifrane.png"},
+dakhla:{name:"Dakhla",desc:"Surf et désert.",img:"dakhla.png"},
+eljadida:{name:"El Jadida",desc:"Ville côtière calme.",img:"El jadida.png"}
+};
+
+/* OPEN CITY */
+function openCity(key){
+
+let c=cities[key];
+
+document.getElementById("cityName").innerText=c.name;
+document.getElementById("cityDesc").innerText=c.desc;
+document.getElementById("cityImg").src=c.img;
+
+show('city');
+}
+
+/* RESERVATION */
+function reserve(){
+let name=document.getElementById("name").value;
+if(name===""){
+alert("Entrer votre nom !");
+return false;
+}
+alert("Réservation confirmée ✈️");
+show('home');
+return false;
+}
+
+/* DARK MODE */
+function toggleDark(){
+document.body.classList.toggle("dark");
+}
+
+</script>
+
+</body>
+</html>
